@@ -4,6 +4,8 @@ Fusion 360 / SolidCraft style trackpad navigation for FreeCAD on macOS. Two
 fingers always drive the 3D view, and your left hand picks what they do with a
 modifier key.
 
+**Website and live demo:** https://madeitlv.github.io/freecad-trackpad-gestures/
+
 | Gesture | Default action |
 |---|---|
 | Two-finger scroll | Pan |

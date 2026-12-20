@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackpadNav for FreeCAD: two-finger trackpad navigation on macOS</title>
+<meta name="description" content="A FreeCAD addon that gives macOS trackpads Fusion 360 / SolidCraft style navigation: two fingers pan, Shift orbits, pinch zooms.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">FreeCAD addon · macOS · free and open source</p>
+    <h1>TrackpadNav</h1>
+    <p class="lead">Navigate FreeCAD with two fingers, the way Fusion 360 and SolidCraft do.
+      Your right hand stays on the trackpad. Your left hand picks the move with a modifier key.</p>
+    <p class="cta">
+      <a class="btn primary" href="#install">Install</a>
+      <a class="btn" href="https://github.com/MadeITLV/freecad-trackpad-gestures">View on GitHub</a>
+    </p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap demo-section" id="demo">
+    <h2>Try it here</h2>
+    <p class="muted">This is the same navigation running in your browser. Put two fingers on your trackpad over the model.</p>
+
+    <div class="demo" id="demo-box">
+      <canvas id="view" aria-label="3D demo model. Use two-finger scroll to pan, Shift plus scroll to orbit, pinch to zoom."></canvas>
+      <div class="hud">
+        <div class="mode" id="mode">Pan</div>
+        <div class="keys">
+          <span class="key" data-key="shift">⇧ Shift <em>orbit</em></span>
+          <span class="key" data-key="alt">⌥ Option <em>zoom</em></span>
+          <span class="key" data-key="meta">⌘ Cmd <em>zoom</em></span>
+        </div>
+      </div>
+      <div class="demo-actions">
+        <button id="reset" type="button">Reset view</button>
+        <button id="fit" type="button">Fit all</button>
+      </div>
+      <div class="hint" id="hint">Two-finger scroll to pan · hold Shift to orbit · pinch to zoom</div>
+    </div>
+    <p class="small muted">No trackpad? Drag to orbit, Shift + drag to pan, and use the mouse wheel to zoom.
+      Twisting two fingers works in Safari only, because other browsers don't report it.</p>
+  </section>
+
+  <section class="wrap" id="gestures">
+    <h2>Gestures</h2>
+    <table class="gestures">
+      <thead><tr><th>Gesture</th><th>Default action</th></tr></thead>
+      <tbody>
+        <tr><td>Two-finger scroll</td><td>Pan</td></tr>
+        <tr><td><kbd>⇧ Shift</kbd> + two-finger scroll</td><td>Orbit, with Z kept up</td></tr>
+        <tr><td><kbd>⌥ Option</kbd> or <kbd>⌘ Cmd</kbd> + two-finger scroll</td><td>Zoom</td></tr>
+        <tr><td>Pinch</td><td>Zoom toward the pointer</td></tr>
+        <tr><td>Two-finger twist</td><td>Turn the model around Z (or roll the view)</td></tr>
+        <tr><td>Two-finger double tap</td><td>Fit all</td></tr>
+        <tr><td><kbd>⌃ Control</kbd> + scroll, clicks, mouse wheel</td><td>Left to FreeCAD, unchanged</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Every row can be changed in <strong>Preferences → Display → Trackpad Navigation</strong>.
+      There's also a Blender preset, where plain scroll orbits and Shift + scroll pans.</p>
+  </section>
+
+  <section class="wrap features">
+    <div class="card">
+      <h3>The model follows your fingers</h3>
+      <p>Pan moves the model exactly as far as your fingers move, and zoom keeps the point under the pointer where it is.</p>
+    </div>
+    <div class="card">
+      <h3>Orbit where you want</h3>
+      <p>Orbit around the view center, the world origin, the point under the pointer, or the current selection. Choose turntable or free orbit.</p>
+    </div>
+    <div class="card">
+      <h3>Inertia that knows when to stop</h3>
+      <p>Movement coasts after you lift your fingers, like in SolidCraft, and stops as soon as you change a modifier key.</p>
+    </div>
+    <div class="card">
+      <h3>Nothing else changes</h3>
+      <p>Selecting, box selection, mouse wheels and your current navigation style all keep working as before.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li>
+        <h3>Addon Manager</h3>
+        <p>In <strong>Preferences → Addon Manager → Custom repositories</strong>, add</p>
+        <pre><code>https://github.com/MadeITLV/freecad-trackpad-gestures</code></pre>
+        <p>with branch <code>main</code>. Then install <em>freecad-trackpad-gestures</em> from <strong>Tools → Addon Manager</strong> and restart FreeCAD.</p>
+      </li>
+      <li>
+        <h3>Or with git</h3>
+        <pre><code>cd ~/Library/Application\ Support/FreeCAD/v1-1/Mod
+git clone https://github.com/MadeITLV/freecad-trackpad-gestures.git</code></pre>
+        <p>Use your own version's <code>Mod</code> folder. To find it, run <code>App.getUserAppDataDir()</code> in FreeCAD's Python console. Update later with <code>git pull</code>.</p>
+      </li>
+      <li>
+        <h3>Check it loaded</h3>
+        <p>After restarting, <strong>View → Panels → Report view</strong> should say <code>TrackpadNav loaded</code>.</p>
+      </li>
+    </ol>
+    <p class="muted">Written for FreeCAD 0.21, 1.0 and 1.1, on Qt5 and Qt6 builds.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>TrackpadNav is LGPL-2.1-or-later, the same as FreeCAD. Not affiliated with FreeCAD, Autodesk or SolidCraft.
+    <a href="https://github.com/MadeITLV/freecad-trackpad-gestures">Source and issues on GitHub</a>.</p>
+</footer>
+
+<script src="demo.js"></script>
+</body>
+</html>
