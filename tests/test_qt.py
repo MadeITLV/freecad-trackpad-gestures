@@ -34,7 +34,11 @@ class TypeId:
 coin = types.ModuleType("coin")
 coin.SbVec3f=lambda *a: a; coin.SbRotation=Rot
 coin.SoOrthographicCamera=types.SimpleNamespace(getClassTypeId=lambda: "ortho")
-pivy=types.ModuleType("pivy"); pivy.coin=coin; sys.modules["pivy"]=pivy; sys.modules["pivy.coin"]=coin
+pivy_loaded=[False]
+def _pivy_getattr(name):
+    if name != "coin": raise AttributeError(name)
+    pivy_loaded[0]=True; return coin
+pivy=types.ModuleType("pivy"); pivy.__getattr__=_pivy_getattr; sys.modules["pivy"]=pivy; sys.modules["pivy.coin"]=coin
 import TrackpadNavMath as M
 front = M.qaxis((1,0,0), math.pi/2)
 class Cam:
@@ -61,7 +65,10 @@ spy=Spy(); vp.installEventFilter(spy)
 
 class FCView:
     def graphicsView(s): return viewer
-    def getCameraNode(s): return cam
+    def getCameraNode(s):
+        # like FreeCAD: fails until something has imported pivy.coin
+        if not pivy_loaded[0]: raise RuntimeError("No SWIG wrapped library loaded")
+        return cam
     def getCursorPos(s): return (1,1)
     def getObjectInfo(s,p): return {"x":1.0,"y":2.0,"z":3.0,"Object":"Box"}
     fits=0

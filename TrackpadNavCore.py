@@ -213,6 +213,18 @@ class Settings(object):
 # camera bridge (Coin <-> CameraState)
 # --------------------------------------------------------------------------
 
+def _camera_node(view):
+    """The view's Coin camera node.
+
+    FreeCAD can only hand Coin nodes to Python once pivy is loaded, and it
+    doesn't load pivy itself: without this import getCameraNode() raises
+    "No SWIG wrapped library loaded" until something else (such as the Draft
+    workbench) happens to import it.
+    """
+    from pivy import coin  # noqa: F401
+    return view.getCameraNode()
+
+
 def _read_camera(cam):
     from pivy import coin
     ortho = cam.getTypeId().isDerivedFrom(
@@ -452,7 +464,7 @@ class TrackpadNavFilter(QtCore.QObject):
         view = self._fc_view_for(viewer, new_gesture)
         if view is None:
             return False
-        cam_node = view.getCameraNode()
+        cam_node = _camera_node(view)
         cam = _read_camera(cam_node)
         w, h = widget.width(), widget.height()
 
@@ -550,7 +562,7 @@ class TrackpadNavFilter(QtCore.QObject):
         view = self._fc_view_for(viewer, False)
         if view is None:
             return False
-        cam_node = view.getCameraNode()
+        cam_node = _camera_node(view)
         out = M.zoom(_read_camera(cam_node), factor,
                      cursor if s.ZoomAtCursor else None,
                      widget.width(), widget.height())
@@ -568,7 +580,7 @@ class TrackpadNavFilter(QtCore.QObject):
         view = self._fc_view_for(viewer, False)
         if view is None:
             return False
-        cam_node = view.getCameraNode()
+        cam_node = _camera_node(view)
         cam = _read_camera(cam_node)
         if s.TwistAction == "roll":
             out = M.roll(cam, ccw)
